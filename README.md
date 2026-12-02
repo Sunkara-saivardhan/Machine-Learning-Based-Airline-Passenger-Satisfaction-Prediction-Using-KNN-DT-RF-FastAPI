@@ -18,6 +18,8 @@ Compare K-nearest neighbors, decision tree, and random forest. Submit a structur
 
 The notebook builds preprocessing pipelines for numerical and categorical features. It compares models using accuracy, classification reports, and confusion matrices. The API loads a serialized pipeline to make predictions.
 
+The saved notebook reports **93.27%** held-out accuracy for KNN and **94.68%** for the decision tree. Random forest has **95.99%** mean accuracy across five cross-validation folds. Its held-out evaluation cell calls the decision-tree model, so the notebook does not establish a separate random-forest test accuracy.
+
 ## Run locally
 
 Clone the repository and create a virtual environment.
