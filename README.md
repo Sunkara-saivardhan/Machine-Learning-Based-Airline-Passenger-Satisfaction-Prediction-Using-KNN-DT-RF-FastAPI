@@ -1,113 +1,44 @@
-# Airline Passenger Satisfaction Prediction Using KNN, Decision Tree, Random Forest & FastAPI
+# Airline Passenger Satisfaction API
 
-## Description
+Compare three scikit-learn classifiers and serve passenger satisfaction predictions through FastAPI.
 
-This project is an end-to-end Machine Learning application for predicting airline passenger satisfaction. Three classification algorithms — K-Nearest Neighbors (KNN), Decision Tree, and Random Forest — are trained and evaluated to compare their performance.
+## Problem
 
-The selected trained Machine Learning pipeline is deployed as a REST API using FastAPI and hosted on Render, allowing users to provide passenger information and receive satisfaction predictions through an API endpoint.
+Predict whether a passenger is satisfied or neutral/dissatisfied using travel information and service ratings.
 
-## 🚀 Live API
+## Tech stack
 
-**Live Application:**  
-[https://machine-learning-based-airline-passenger.onrender.com](https://machine-learning-based-airline-passenger.onrender.com)
+Python, scikit-learn, pandas, Joblib, FastAPI, Pydantic, Uvicorn
 
-### Swagger API Documentation
+## Features
 
-You can interact with and test the API using Swagger UI:
+Compare K-nearest neighbors, decision tree, and random forest. Submit a structured passenger record to `POST /predict`.
 
-[**Open Swagger Documentation**](https://machine-learning-based-airline-passenger.onrender.com/docs)
+## Approach
 
----
+The notebook builds preprocessing pipelines for numerical and categorical features. It compares models using accuracy, classification reports, and confusion matrices. The API loads a serialized pipeline to make predictions.
 
-## Project Objectives
+## Run locally
 
-- Perform data preprocessing and feature preparation.
-- Train multiple Machine Learning classification models.
-- Compare model performance using evaluation metrics.
-- Select a suitable model for prediction.
-- Save the trained Machine Learning pipeline.
-- Deploy the model using FastAPI.
-- Host the API on Render.
-- Provide real-time passenger satisfaction predictions through a REST API.
+Clone the repository and create a virtual environment.
 
-## Machine Learning Models
+```bash
+git clone https://github.com/Sunkara-saivardhan/Machine-Learning-Based-Airline-Passenger-Satisfaction-Prediction-Using-KNN-DT-RF-FastAPI.git
+cd Machine-Learning-Based-Airline-Passenger-Satisfaction-Prediction-Using-KNN-DT-RF-FastAPI
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --reload
+```
 
-The project uses the following classification algorithms:
+Start from the repository root with `model.pkl` present. Open `http://127.0.0.1:8000/docs`, then use **POST /predict → Try it out** to see the current schema and submit a synthetic record. The [hosted Swagger page](https://machine-learning-based-airline-passenger.onrender.com/docs) is also available as a deployment link. To retrain, supply the airline satisfaction CSV separately and set its path in a local copy of the notebook.
 
-- K-Nearest Neighbors (KNN)
-- Decision Tree
-- Random Forest
+## Project structure
 
-## Dataset
+`airline_satisfaction.ipynb` compares models. `model.pkl` is the inference artifact. `main.py` serves the API. `requirements.txt` lists API dependencies.
 
-The dataset contains airline passenger information and satisfaction levels.
+## Screenshot
 
-### Target Variable
+<!-- Add a screenshot in docs/ or assets/ and link it here. -->
 
-The target variable contains two classes:
-
-- `Neutral or Dissatisfied`
-- `Satisfied`
-
-### Features
-
-The model uses passenger-related features including:
-
-- Gender
-- Age
-- Customer Type
-- Type of Travel
-- Class
-- Flight Distance
-- Departure Delay
-- Arrival Delay
-- Departure and Arrival Time Convenience
-- Ease of Online Booking
-- Check-in Service
-- Online Boarding
-- On-board Service
-- Seat Comfort
-- Leg Room Service
-- Cleanliness
-- Food and Drink
-- In-flight Service
-- In-flight Wifi Service
-- In-flight Entertainment
-- Baggage Handling
-
-`ID` and `Gate Location` were excluded from the modeling features.
-
-## Data Preprocessing
-
-The preprocessing pipeline includes:
-
-- Numerical feature imputation using the median
-- Numerical feature scaling using `StandardScaler`
-- Categorical feature imputation using the most frequent value
-- Categorical feature encoding using `OneHotEncoder`
-- Handling unknown categorical values using `handle_unknown="ignore"`
-
-The preprocessing steps and Machine Learning model are combined into a single Scikit-learn Pipeline.
-
-## Model Evaluation
-
-The models are evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-### Random Forest Performance
-
-The Random Forest model achieved approximately **94.68% test accuracy** in the current experiment.
-
-The model was also evaluated using 5-fold cross-validation, achieving an average accuracy of approximately **95.99%**.
-
-## FastAPI Deployment
-
-The trained Machine Learning pipeline is saved as:
-
-```text
-model.pkl
+_Swagger prediction request and response to be added._
